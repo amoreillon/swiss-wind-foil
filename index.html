@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Wing Foil · Weekend Wind</title>
+  <title>Swiss Wing Foil · Wind Analysis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -233,13 +233,13 @@ const MONTHS = [
   { n: "Nov", s: 45, e: 48 }, { n: "Dec", s: 49, e: 53 },
 ];
 
-// ── Probability data (MeteoSwiss measured, 2015-2024, 20 km/h threshold) ─────
+// ── Probability data (MeteoSwiss measured, 2015-2024, all days, 20 km/h threshold) ─────
 const PROBS = {
-  Silvaplana: [.45,.15,.25,.20,.40,.30,.05,.30,.40,.40,.40,.35,.35,.45,.20,.25,.50,.40,.50,.45,.50,.45,.40,.75,.50,.65,.45,.70,.55,.45,.55,.90,.35,.65,.55,.45,.55,.70,.60,.40,.65,.45,.40,.15,.20,.20,.20,.20,.20,.05,.10,.15,.00],
-  Grandson:   [.20,.20,.30,.25,.35,.40,.25,.60,.30,.35,.30,.40,.50,.25,.30,.30,.10,.50,.20,.30,.25,.15,.10,.15,.05,.20,.20,.40,.25,.20,.20,.05,.20,.05,.15,.05,.10,.15,.40,.15,.10,.15,.15,.10,.20,.15,.10,.25,.40,.10,.30,.22,.25],
-  Arbon:      [.00,.11,.05,.00,.10,.00,.00,.10,.15,.30,.05,.15,.20,.05,.00,.00,.10,.05,.00,.05,.05,.00,.05,.00,.00,.05,.00,.00,.00,.05,.10,.00,.00,.00,.00,.00,.00,.00,.10,.05,.00,.05,.15,.00,.05,.00,.15,.00,.15,.05,.20,.05,.00],
-  Walensee:   [.25,.15,.15,.05,.30,.15,.10,.25,.35,.35,.15,.30,.35,.20,.10,.25,.15,.15,.15,.10,.00,.15,.05,.10,.10,.05,.00,.20,.15,.05,.00,.10,.15,.00,.00,.00,.15,.00,.25,.00,.05,.15,.25,.10,.05,.10,.20,.15,.25,.00,.00,.05,.00],
-  Fluelen:    [.20,.25,.15,.05,.30,.25,.10,.30,.20,.40,.25,.15,.30,.25,.20,.15,.30,.25,.10,.15,.05,.10,.10,.15,.10,.05,.15,.35,.05,.05,.15,.05,.05,.15,.00,.05,.25,.00,.20,.15,.10,.20,.25,.20,.00,.10,.25,.10,.20,.00,.05,.15,.00],
+  Silvaplana: [0.2464,0.1912,0.3143,0.1286,0.3286,0.3,0.1286,0.3143,0.3429,0.3571,0.2429,0.2857,0.4714,0.5571,0.3429,0.2571,0.5143,0.5,0.5,0.5286,0.4857,0.5571,0.5429,0.5571,0.6143,0.5429,0.4857,0.6286,0.6286,0.4928,0.6429,0.7,0.5286,0.5857,0.6286,0.6,0.5143,0.6429,0.6286,0.5286,0.4857,0.5286,0.4143,0.2286,0.2,0.2143,0.2143,0.2143,0.1714,0.1571,0.1143,0.2286,0.0714],
+  Grandson:   [0.303,0.2714,0.3429,0.2,0.3429,0.3143,0.2286,0.4,0.4,0.4,0.3714,0.3143,0.4143,0.4429,0.3,0.3,0.2429,0.3714,0.2,0.3429,0.2857,0.2571,0.1571,0.2,0.0714,0.2286,0.1143,0.2714,0.1429,0.1714,0.2429,0.1571,0.1286,0.1286,0.1857,0.1,0.1714,0.2,0.3143,0.2571,0.1,0.1571,0.1571,0.2286,0.2,0.2,0.2286,0.2429,0.2143,0.1714,0.1857,0.3077,0.1429],
+  Arbon:      [0.058,0.1176,0.1304,0.0429,0.1,0.0714,0.0429,0.1,0.1286,0.1429,0.1,0.0429,0.2,0.1571,0.0571,0.0143,0.0714,0.0571,0.0429,0.0714,0.0429,0.0,0.0286,0.0429,0.0286,0.0286,0.0,0.0286,0.0143,0.0286,0.0571,0.0429,0.0143,0.0,0.0143,0.0286,0.0429,0.0429,0.0571,0.0143,0.0286,0.0857,0.0571,0.0143,0.0286,0.0143,0.0857,0.0286,0.0714,0.0429,0.1143,0.0571,0.0],
+  Walensee:   [0.1594,0.1143,0.2,0.0857,0.1857,0.1571,0.1857,0.1857,0.2429,0.2714,0.1429,0.1714,0.2571,0.2571,0.2,0.1714,0.1571,0.1286,0.1429,0.1,0.0286,0.0571,0.0429,0.0857,0.0571,0.0857,0.0714,0.1286,0.0571,0.0286,0.0429,0.0714,0.0571,0.0571,0.0143,0.0286,0.0429,0.0429,0.1,0.0286,0.0714,0.1143,0.1429,0.1286,0.0571,0.1286,0.1571,0.0857,0.1429,0.0857,0.1,0.0857,0.0714],
+  Fluelen:    [0.1739,0.1857,0.2571,0.0714,0.2286,0.1857,0.1571,0.1857,0.1571,0.2429,0.2,0.2,0.2429,0.3714,0.2429,0.1143,0.3,0.2286,0.1714,0.1429,0.0857,0.1571,0.1,0.1571,0.2429,0.0857,0.1143,0.2429,0.0571,0.0286,0.1143,0.0714,0.0429,0.1,0.0429,0.0286,0.1286,0.0714,0.0857,0.0857,0.1,0.1286,0.1714,0.1714,0.1143,0.1143,0.2,0.0714,0.1429,0.0571,0.1286,0.1571,0.0],
 };
 
 const N = 53;
@@ -304,7 +304,7 @@ function Tooltip({ tip, pos }) {
       <div className="tip-spot" style={{ color: tip.color }}>{tip.spot}</div>
       <div className="tip-when">{tip.month} · Week {tip.week}</div>
       <div className="tip-prob" style={{ color: tip.color }}>{Math.round(tip.p * 100)}%</div>
-      <div className="tip-desc">chance of a session day</div>
+      <div className="tip-desc">chance of a session on this day</div>
     </div>
   );
 }
@@ -622,10 +622,10 @@ function App() {
         ))}
         <div className="wrap hdr-content">
           <div className="hdr-eyebrow">10 years · MeteoSwiss measured data</div>
-          <h1 className="hdr-title">Swiss <span>Wing Foil</span><br/>Weekend Wind</h1>
+          <h1 className="hdr-title">Swiss <span>Wing Foil</span><br/>Wind Analysis</h1>
           <p className="hdr-sub">
-            Probability of a rideable session day per week of year, based on hourly
-            station measurements. Session = ≥3 consecutive hours ≥20 km/h, Sat/Sun, 08–20h.
+            Probability of a rideable session on any given day, per spot and week of year.
+            Based on 10 years of hourly station measurements.
           </p>
           <div className="hdr-spots">
             {SPOTS.map(s => (
@@ -656,7 +656,7 @@ function App() {
           {tab === 'heatmap' && <>
             <div className="section-hd">
               <div className="section-title">Session probability · all spots · all weeks</div>
-              <div className="section-sub">Hover a cell for details · dark = calm · bright = windy</div>
+              <div className="section-sub">Probability of a session on any given day · hover for details · dark = calm · bright = windy</div>
             </div>
             <HeatmapView />
           </>}
@@ -680,7 +680,7 @@ function App() {
           <div className="method">
             <strong>Data:</strong> MeteoSwiss SwissMetNet hourly station measurements, 2015–2024 (CC BY 4.0).&nbsp;
             <strong>Stations:</strong> SIA Segl-Maria (Silvaplana), MAH Mathod (Grandson), ARH Altenrhein (Arbon), QUI Quinten (Walensee), ALT Altdorf (Flüelen).&nbsp;
-            <strong>Session threshold:</strong> 20 km/h calibrated against known conditions — gives ~58% summer day rate at Silvaplana and ~19% at Grandson, matching empirical observations.
+            <strong>Session:</strong> ≥3 consecutive hours ≥20 km/h mean wind, 08–20h local time, any day of the week. Threshold calibrated empirically: ~58% summer day rate at Silvaplana, ~19% at Grandson.
           </div>
         </div>
       </main>
